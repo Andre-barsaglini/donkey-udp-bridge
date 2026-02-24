@@ -28,8 +28,8 @@ class UDPCommandSender:
         if now - self.last_sent >= self.interval:
             try:
                 msg = json.dumps({
-                    'angle': angle,
-                    'throttle': throttle,
+                    'angle': float(angle),
+                    'throttle': float(throttle),
                     'timestamp': now
                 })
                 self.sock.sendto(msg.encode(), (self.ip, self.port))
